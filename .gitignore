@@ -1,0 +1,11 @@
+## .NET build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+*.user
+*.suo
+.vs/
+
+## Rider / VS
+.idea/
+*.swp

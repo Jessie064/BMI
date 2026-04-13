@@ -1,0 +1,6 @@
+@BmiApi_HostAddress = http://localhost:5047
+
+GET {{BmiApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
