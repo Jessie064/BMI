@@ -1,5 +1,4 @@
 const API_URL = 'http://localhost:5000/api/bmi';
-const STORAGE_KEY = 'bmi_last_result';
 
 const form               = document.getElementById('bmi-form');
 const heightInput        = document.getElementById('height');
@@ -179,26 +178,6 @@ function renderResult(data) {
   });
 }
 
-function loadLastResult() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (!saved) return;
-
-  try {
-    const data = JSON.parse(saved);
-    if (data.height)        heightInput.value   = data.height;
-    if (data.weight)        weightInput.value   = data.weight;
-    if (data.age)           ageInput.value      = data.age;
-    if (data.activityLevel) activitySelect.value = data.activityLevel;
-    if (data.gender) {
-      const radio = document.querySelector(`input[name="gender"][value="${data.gender}"]`);
-      if (radio) radio.checked = true;
-    }
-    if (data.bmi !== undefined) renderResult(data);
-  } catch {
-    localStorage.removeItem(STORAGE_KEY);
-  }
-}
-
 function setLoading(state) {
   calculateBtn.disabled = state;
   calculateBtn.classList.toggle('is-loading', state);
@@ -230,11 +209,6 @@ form.addEventListener('submit', async (e) => {
     }
 
     const data = await response.json();
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      height: heightCm, weight, age, gender, activityLevel, ...data
-    }));
-
     renderResult(data);
   } catch (err) {
     alert(`Error: ${err.message}`);
@@ -282,4 +256,4 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem(THEME_KEY, next);
 });
 
-loadLastResult();
+localStorage.removeItem('bmi_last_result');

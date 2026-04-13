@@ -79,7 +79,6 @@ python -m http.server 8000
 ## Features
 
 - Light / dark mode toggle (top-right of the page, persisted in localStorage)
-- Last result is remembered across page reloads
 - Responsive layout — the recommendation card stacks below the calculator on narrow screens
 - Form validation with inline error messages
 
